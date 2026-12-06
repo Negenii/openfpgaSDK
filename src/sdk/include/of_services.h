@@ -328,6 +328,15 @@ struct of_services_table {
      * dock/undock happens at runtime, so re-check across frames.
      * Always 1 on console targets (MiSTer). */
     int       (*input_is_docked)(void);
+
+    /* ---- Native save states (the console's own save state and sleep) ----
+     * See of_savestate.h.  Absent (count too small or NULL) on an OS that
+     * predates them; enable() fails on a bitstream that does. */
+    int       (*savestate_enable)(uint32_t max_size);
+    int       (*savestate_poll)(void);
+    int       (*savestate_put)(const void *buf, uint32_t len);
+    int       (*savestate_get)(void *buf, uint32_t cap);
+    void      (*savestate_done)(int ok);
 };
 
 #ifndef OF_PC
